@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="hidden md:block border-t bg-background mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="text-center sm:text-left">
-          © {new Date().getFullYear()} The Talent App. Built with love by{' '}
+          © {new Date().getFullYear()} Recluta Pronto. Built with love by{' '}
           <a
             href="https://www.sparxitsolutions.com"
             target="_blank"

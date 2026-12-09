@@ -174,7 +174,7 @@ export function buildOpenApi(serverUrl: string): Record<string, unknown> {
   return {
     openapi: "3.1.0",
     info: {
-      title: "The Talent App — Public Jobs API",
+      title: "Recluta Pronto — Public Jobs API",
       version: API_VERSION,
       description:
         "Read-only access to open job postings, for job boards, websites and partner integrations. No authentication is required by the API itself.",

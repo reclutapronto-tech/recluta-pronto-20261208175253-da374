@@ -1,4 +1,4 @@
-// Database types for The Talent App
+// Database types for Recluta Pronto
 
 export type AppRole = 'admin' | 'hr' | 'recruiter' | 'interviewer';
 

@@ -47,7 +47,7 @@ export function buildOtpAuthUri(options: {
   issuer?: string;
   accountName?: string;
 }): string {
-  const issuer = options.issuer ?? 'The Talent App';
+  const issuer = options.issuer ?? 'Recluta Pronto';
   const account = options.accountName ?? 'user';
   const label = encodeURIComponent(`${issuer}:${account}`);
   const params = new URLSearchParams({

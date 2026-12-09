@@ -54,7 +54,7 @@ describe('mfaEnroll helpers', () => {
   it('buildOtpAuthUri encodes issuer, account, and secret', () => {
     const uri = buildOtpAuthUri({
       secret: 'ABC DEF',
-      issuer: 'The Talent App',
+      issuer: 'Recluta Pronto',
       accountName: 'user@example.com',
     });
     expect(uri).toContain('otpauth://totp/');

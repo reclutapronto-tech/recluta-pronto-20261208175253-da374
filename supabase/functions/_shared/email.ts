@@ -38,7 +38,7 @@ export type EmailTemplateType =
   | "auth_email_change"
   | "auth_reauthentication";
 
-const DEFAULT_COMPANY_NAME = "The Talent App";
+const DEFAULT_COMPANY_NAME = "Recluta Pronto";
 const DEFAULT_FROM_EMAIL = "system@thetalentapp.io";
 
 const APPLICATION_UPDATE_TYPES = new Set<EmailTemplateType>([

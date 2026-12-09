@@ -32,7 +32,7 @@ export function LoadingScreen() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-8 px-4">
       <img
         src={talentAppLogo}
-        alt="The Talent App"
+        alt="Recluta Pronto"
         className="h-14 sm:h-16 w-auto select-none"
       />
 

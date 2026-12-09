@@ -105,7 +105,7 @@ export function AssessmentPortalHeader({
   const { branding } = useBusinessBranding();
   const companyName = useCompanyDisplayName();
   const hasLogo = !!(branding.logo_desktop_url || branding.logo_mobile_url);
-  const resolvedSubtitle = subtitle ?? (companyName ? `${companyName} Talent Evaluation` : 'The Talent App');
+  const resolvedSubtitle = subtitle ?? (companyName ? `${companyName} Talent Evaluation` : 'Recluta Pronto');
 
   const brandingLeft = (
     <div className="flex items-center gap-2 sm:gap-3 min-w-0">

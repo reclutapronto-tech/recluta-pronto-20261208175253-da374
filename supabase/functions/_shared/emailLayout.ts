@@ -4,7 +4,7 @@ import { getCompanyName } from "./email.ts";
 const DEFAULT_PRIMARY_COLOR = "#D64541";
 const GITHUB_REPO_URL = "https://github.com/vikashsparxit/the-talent-app";
 const SPARXIT_URL = "https://www.sparxitsolutions.com";
-const TALENT_APP_NAME = "The Talent App";
+const TALENT_APP_NAME = "Recluta Pronto";
 const TALENT_APP_ICON_PATH = "/the-talent-app-icon.png";
 
 export interface EmailBranding {

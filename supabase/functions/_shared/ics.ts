@@ -142,7 +142,7 @@ export function buildIcsCalendar(input: IcsEventInput): string {
 
   const lines: string[] = [
     "BEGIN:VCALENDAR",
-    "PRODID:-//The Talent App//Interview//EN",
+    "PRODID:-//Recluta Pronto//Interview//EN",
     "VERSION:2.0",
     "CALSCALE:GREGORIAN",
     `METHOD:${method}`,

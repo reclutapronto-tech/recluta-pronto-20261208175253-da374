@@ -1,4 +1,4 @@
-// Job types for The Talent App
+// Job types for Recluta Pronto
 
 export type JobStatus = 'draft' | 'open' | 'paused' | 'closed' | 'cancelled';
 

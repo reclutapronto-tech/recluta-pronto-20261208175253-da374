@@ -68,7 +68,7 @@ export default function ResetPassword() {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <Card className="w-full max-w-md text-center">
           <CardHeader>
-            <img src={talentAppLogo} alt="The Talent App" className="h-12 mx-auto mb-4" />
+            <img src={talentAppLogo} alt="Recluta Pronto" className="h-12 mx-auto mb-4" />
             <CardTitle>Invalid Reset Link</CardTitle>
             <CardDescription>
               This link is invalid or has expired. Please request a new password reset.
@@ -111,7 +111,7 @@ export default function ResetPassword() {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <img src={talentAppLogo} alt="The Talent App" className="h-12 mx-auto mb-4" />
+          <img src={talentAppLogo} alt="Recluta Pronto" className="h-12 mx-auto mb-4" />
           <div className="mx-auto mb-4 p-3 rounded-full bg-primary/10">
             <Lock className="h-8 w-8 text-primary" />
           </div>

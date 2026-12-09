@@ -231,7 +231,7 @@ export default function Auth() {
     } else {
       toast({
         title: 'Account created!',
-        description: 'Welcome to The Talent App.',
+        description: 'Welcome to Recluta Pronto.',
       });
     }
     
@@ -245,7 +245,7 @@ export default function Auth() {
         <div className="flex flex-col items-center justify-center mb-8">
           <img
             src={talentAppLogo}
-            alt="The Talent App"
+            alt="Recluta Pronto"
             className="h-14 w-auto mb-3"
           />
           <p className="text-sm text-muted-foreground">Talent Acquisition Platform</p>
@@ -460,7 +460,7 @@ export default function Auth() {
         )}
 
         <div className="text-center text-sm text-muted-foreground mt-6 space-y-1">
-          <p>By continuing, you agree to The Talent App&apos;s terms of service.</p>
+          <p>By continuing, you agree to Recluta Pronto&apos;s terms of service.</p>
           <p>
             Built by{' '}
             <a

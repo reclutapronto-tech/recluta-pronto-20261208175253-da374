@@ -37,10 +37,10 @@ export default defineConfig(({ mode }) => ({
       // The only web manifest: index.html gets its <link> at build time.
       manifest: {
         id: "/",
-        name: "The Talent App",
-        short_name: "Talent App",
+        name: "Recluta Pronto",
+        short_name: "Recluta Pronto",
         description: "Recruitment pipeline and talent management",
-        theme_color: "#D64541",
+        theme_color: "#0755A5",
         background_color: "#ffffff",
         display: "standalone",
         orientation: "portrait-primary",

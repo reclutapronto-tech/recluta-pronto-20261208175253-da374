@@ -49,10 +49,10 @@ describe('push-sw.js', () => {
   it('still shows a notification for an unreadable payload and clears a zero badge', async () => {
     const { self, handlers } = loadWorker();
     await dispatch(handlers.push, { data: { json: () => { throw new Error('bad'); } } });
-    expect(self.registration.showNotification).toHaveBeenCalledWith('The Talent App', expect.objectContaining({ data: { link: '/', id: null } }));
+    expect(self.registration.showNotification).toHaveBeenCalledWith('Recluta Pronto', expect.objectContaining({ data: { link: '/', id: null } }));
     await dispatch(handlers.push, { data: { json: () => ({ badge: 0, link: 'https://evil.example' }) } });
     expect(self.navigator.clearAppBadge).toHaveBeenCalled();
-    expect(self.registration.showNotification).toHaveBeenLastCalledWith('The Talent App', expect.objectContaining({ data: { link: '/', id: null } }));
+    expect(self.registration.showNotification).toHaveBeenLastCalledWith('Recluta Pronto', expect.objectContaining({ data: { link: '/', id: null } }));
   });
 
   it('routes a tap through an open app window', async () => {

@@ -28,3 +28,12 @@ supabase/functions/.env
 *.njsproj
 *.sln
 *.sw?
+
+.env
+.env.*
+!.env.example
+.vercel/
+supabase/.temp/
+node_modules/
+dist/
+

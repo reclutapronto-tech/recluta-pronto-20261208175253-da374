@@ -8,7 +8,7 @@
  * They hold generic text only; the app loads the details after sign-in.
  */
 
-var DEFAULT_TITLE = 'The Talent App';
+var DEFAULT_TITLE = 'Recluta Pronto';
 var ICON = '/android-chrome-192x192.png';
 
 function safeLink(link) {

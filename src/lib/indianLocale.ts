@@ -1,4 +1,4 @@
-// Indian locale utilities for The Talent App
+// Indian locale utilities for Recluta Pronto
 
 import { enIN } from 'date-fns/locale';
 

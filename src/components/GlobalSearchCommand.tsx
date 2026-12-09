@@ -180,7 +180,7 @@ function GlobalSearchDialog({
       <DialogContent className="overflow-hidden p-0 shadow-lg sm:max-w-lg">
         <DialogTitle className="sr-only">Global search</DialogTitle>
         <DialogDescription className="sr-only">
-          Search candidates, jobs, and interviews across The Talent App.
+          Search candidates, jobs, and interviews across Recluta Pronto.
         </DialogDescription>
         <Command
           shouldFilter={false}
