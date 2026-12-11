@@ -1,5 +1,4 @@
 import { Link } from 'react-router';
-import talentAppLogo from '@/assets/The-Talent-App-Logo.png';
 import { useBusinessBranding } from '@/hooks/useSystemConfig';
 import { cn } from '@/lib/utils';
 
@@ -10,9 +9,16 @@ interface CompanyLogoProps {
 
 export function CompanyLogo({ compact = false, className }: CompanyLogoProps) {
   const { branding } = useBusinessBranding();
-  const desktop = branding.logo_desktop_url || talentAppLogo;
+  const desktop = branding.logo_desktop_url || branding.logo_mobile_url;
   const mobile = branding.logo_mobile_url || desktop;
   const name = 'Recluta Pronto';
+
+  if (!desktop) {
+    return <span className={cn(
+      'font-semibold text-foreground',
+      className
+    )}>{name}</span>;
+  }
 
   return (
     <picture className={className}>

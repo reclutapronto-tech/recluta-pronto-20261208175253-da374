@@ -133,10 +133,10 @@ export function encodePng({ width, height, pixels }: Image): Buffer {
 
 /**
  * Render a size×size opaque maskable icon. `scale` is the share of the canvas
- * the source icon occupies; 0.78 keeps the corners of typical artwork inside
+ * the source icon occupies; The selected scale keeps the padded artwork inside
  * the safe-zone circle.
  */
-export function renderMaskableIcon(source: Buffer, size: number, scale = 0.78): Buffer {
+export function renderMaskableIcon(source: Buffer, size: number, scale = 1.03): Buffer {
   const img = decodePng(source);
   // Background: a pixel in the source's background, left of centre.
   const bi = (Math.round(img.height / 2) * img.width + Math.round(img.width * 0.04)) * 4;
