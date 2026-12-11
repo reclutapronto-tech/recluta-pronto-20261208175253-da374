@@ -15,6 +15,7 @@ import { AnnouncementBar } from '@/components/AnnouncementBar';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useStaffHeader } from '@/contexts/StaffHeaderContext';
 import { cn } from '@/lib/utils';
+import { ThemeSwitch } from '@/components/ThemeSwitch';
 
 interface HeaderProps {
   searchQuery?: string;
@@ -54,9 +55,9 @@ export function Header(props: HeaderProps = {}) {
     <>
       <header data-app-header className="z-40 shrink-0 bg-background/95 backdrop-blur-md border-b border-border min-w-0 max-w-full">
         <AnnouncementBar />
-        <div className="flex items-center justify-between gap-1.5 md:gap-3 px-3 md:px-6 py-2 md:py-3">
+        <div className="flex h-14 items-center justify-between gap-1.5 px-3 md:h-16 md:gap-4 md:px-6">
           <div className="flex items-center gap-2 min-w-0">
-            <SidebarTrigger className="hidden md:flex h-9 w-9 shrink-0" />
+            <SidebarTrigger className="hidden h-9 w-9 shrink-0 rounded-md border md:flex" aria-label="Abrir o contraer navegación" />
 
             <Link to="/" className="flex items-center min-w-0 max-w-18 md:hidden">
               <CompanyLogo compact />
@@ -69,7 +70,7 @@ export function Header(props: HeaderProps = {}) {
                 type="button"
                 onClick={openGlobalSearch}
                 className="hidden md:flex h-9 w-52 lg:w-64 items-center gap-2 rounded-md bg-surface-subtle px-3 text-sm text-muted-foreground shadow-border transition-[color,box-shadow] duration-fast ease-out hover:text-foreground hover:shadow-border-hover focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label="Open global search"
+                aria-label="Abrir búsqueda global"
               >
                 <Search className="h-4 w-4 shrink-0" />
                 <span className="flex-1 truncate text-left">Search candidates, jobs…</span>
@@ -84,7 +85,7 @@ export function Header(props: HeaderProps = {}) {
                 <div className="relative w-full">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
-                    placeholder="Search..."
+                    placeholder="Buscar..."
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
                     className="pl-10 bg-secondary border-0 focus-visible:ring-1 focus-visible:ring-primary rounded-lg"
@@ -99,7 +100,7 @@ export function Header(props: HeaderProps = {}) {
                 size="icon"
                 className={cn('md:hidden', mobileIconBtnClass)}
                 onClick={openGlobalSearch}
-                aria-label="Search"
+                aria-label="Buscar"
               >
                 <Search className="h-5 w-5" />
               </Button>
@@ -111,30 +112,31 @@ export function Header(props: HeaderProps = {}) {
                   <Button
                     className={headerCtaClass}
                     onClick={onAddCandidate}
-                    aria-label="Add Candidate"
+                    aria-label="Agregar candidato"
                   >
                     <UserPlus className="h-4 w-4" />
-                    <span className="hidden md:inline text-sm font-medium">Add Candidate</span>
+                    <span className="hidden md:inline text-sm font-medium">Agregar candidato</span>
                   </Button>
                 )}
                 {canAccessCalendar && (
                   <Button variant="ghost" className={headerCtaClass} asChild>
-                    <Link to="/calendar" aria-label="Calendar">
+                    <Link to="/calendar" aria-label="Calendario">
                       <Calendar className="h-4 w-4" />
-                      <span className="hidden md:inline text-sm font-medium">Calendar</span>
+                      <span className="hidden md:inline text-sm font-medium">Calendario</span>
                     </Link>
                   </Button>
                 )}
               </div>
             )}
 
+            <ThemeSwitch />
             <ChitraNavButton />
             <NotificationBell />
 
             <button
               className={cn('focus:outline-hidden md:hidden flex items-center justify-center', mobileIconBtnClass)}
               onClick={() => setProfileOpen(true)}
-              aria-label="My profile"
+              aria-label="Mi perfil"
             >
               <Avatar className="w-8 h-8 cursor-pointer outline-solid outline-1 -outline-offset-1 outline-black/10">
                 {profile?.avatar_url && (

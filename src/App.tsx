@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { ThemeProvider } from "next-themes";
 import { createAppQueryClient } from "@/lib/queryClient";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -132,6 +133,7 @@ function SettingsTabRedirect() {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem storageKey="rp-theme">
     <BrandThemeProvider>
     <AuthProvider>
       <ApplicantAuthProvider>
@@ -211,6 +213,7 @@ const App = () => (
       </ApplicantAuthProvider>
     </AuthProvider>
     </BrandThemeProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 

@@ -151,6 +151,11 @@ export function useOptionalChitra(): ChitraContextValue | null {
 }
 
 export function ChitraNavButton() {
+  if (import.meta.env.VITE_RITA_PREVIEW_ENABLED !== 'true') return null;
+  return <ChitraNavButtonEnabled />;
+}
+
+function ChitraNavButtonEnabled() {
   const location = useLocation();
   const { user, isStaff } = useAuth();
   const isMobile = useIsMobile();
@@ -182,6 +187,11 @@ export function ChitraNavButton() {
 }
 
 export function ChitraProvider({ children }: { children: ReactNode }) {
+  if (import.meta.env.VITE_RITA_PREVIEW_ENABLED !== 'true') return <>{children}</>;
+  return <ChitraProviderEnabled>{children}</ChitraProviderEnabled>;
+}
+
+function ChitraProviderEnabled({ children }: { children: ReactNode }) {
   const location = useLocation();
   const { user, isStaff } = useAuth();
   const [isOpen, setIsOpen] = useState(false);

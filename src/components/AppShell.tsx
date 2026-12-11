@@ -66,7 +66,7 @@ function AppSidebar() {
   const groupLabelClass = 'text-caption font-medium uppercase tracking-[0.04em] text-muted-foreground';
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-sidebar-border">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border shadow-sm">
       <SidebarHeader className="border-b border-sidebar-border px-3 py-3">
         <Link to="/" className="flex items-center min-w-0">
           <CompanyLogo />
@@ -75,7 +75,7 @@ function AppSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className={groupLabelClass}>Workspace</SidebarGroupLabel>
+          <SidebarGroupLabel className={groupLabelClass}>Espacio de trabajo</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.filter(item => item.href !== '/calendar').map(item => {
@@ -86,14 +86,14 @@ function AppSidebar() {
                         <SidebarMenuButton
                           asChild
                           isActive={isEvaluationsActive}
-                          tooltip="Evaluations"
+                          tooltip="Evaluaciones"
                         >
                           <CollapsibleTrigger>
                             {(() => {
                               const EvalIcon = getMainNavIcon(item.href);
                               return <EvalIcon className="h-4 w-4 shrink-0" />;
                             })()}
-                            <span>Evaluations</span>
+                            <span>Evaluaciones</span>
                             <ChevronDown className="ml-auto h-4 w-4 shrink-0 transition-transform group-data-[state=open]/collapsible:rotate-180" />
                           </CollapsibleTrigger>
                         </SidebarMenuButton>
@@ -126,14 +126,14 @@ function AppSidebar() {
                         <SidebarMenuButton
                           asChild
                           isActive={isReportsActive}
-                          tooltip="Reports"
+                          tooltip="Reportes"
                         >
                           <CollapsibleTrigger>
                             {(() => {
                               const ReportsIcon = getMainNavIcon(item.href);
                               return <ReportsIcon className="h-4 w-4 shrink-0" />;
                             })()}
-                            <span>Reports</span>
+                            <span>Reportes</span>
                             <ChevronDown className="ml-auto h-4 w-4 shrink-0 transition-transform group-data-[state=open]/collapsible:rotate-180" />
                           </CollapsibleTrigger>
                         </SidebarMenuButton>
@@ -183,7 +183,7 @@ function AppSidebar() {
 
         {canManageCandidates && (
           <SidebarGroup className="mt-auto">
-            <SidebarGroupLabel className={groupLabelClass}>Resources</SidebarGroupLabel>
+            <SidebarGroupLabel className={groupLabelClass}>Recursos</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
@@ -195,10 +195,10 @@ function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild isActive={isNavActive(location.pathname, '/database')} tooltip="Talent Database">
+                  <SidebarMenuButton asChild isActive={isNavActive(location.pathname, '/database')} tooltip="Base de talento">
                     <Link to="/database">
                       <Database className="h-4 w-4 shrink-0" />
-                      <span>Talent Database</span>
+                      <span>Base de talento</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -260,12 +260,12 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider defaultOpen={false} className="h-svh overflow-hidden">
+    <SidebarProvider defaultOpen className="h-svh overflow-hidden bg-background">
       <a
         href="#staff-scroll-pane"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-60 focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-popover focus:outline-hidden focus:ring-2 focus:ring-ring"
       >
-        Skip to content
+        Ir al contenido
       </a>
       <AppSidebar />
       <SidebarInset className="flex h-full min-h-0 min-w-0 w-full max-w-full flex-col overflow-hidden">

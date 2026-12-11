@@ -21,7 +21,7 @@ export function CompanyLogo({ compact = false, className }: CompanyLogoProps) {
         )}
         <img
           src={desktop || mobile || undefined}
-          alt={name || 'Company logo'}
+          alt={name || 'Logotipo de la empresa'}
           className={cn('w-auto object-contain', compact ? 'h-7 max-w-[140px]' : 'h-8 sm:h-9 md:h-10 max-w-[180px]')}
         />
       </picture>
@@ -38,7 +38,7 @@ export function CompanyLogo({ compact = false, className }: CompanyLogoProps) {
 
   return (
     <span className={cn('font-medium text-muted-foreground', compact ? 'text-sm' : 'text-base', className)}>
-      Your Company
+      Recluta Pronto
     </span>
   );
 }
