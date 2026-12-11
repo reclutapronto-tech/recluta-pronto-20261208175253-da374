@@ -17,6 +17,7 @@ export function useHasOpenOverlay() {
     const observer = new MutationObserver(check);
     observer.observe(document.body, {
       attributes: true,
+      childList: true,
       subtree: true,
       attributeFilter: ['data-state', 'data-vaul-drawer'],
     });
