@@ -13,7 +13,7 @@ import { Loader2, MailCheck, KeyRound } from 'lucide-react';
 import { MfaChallengePanel } from '@/components/auth/MfaChallengePanel';
 import { useSystemConfig, parseSsoSettings, type SsoSettings } from '@/hooks/useSystemConfig';
 import { APPLICANT_DASHBOARD_PATH, APPLICANT_LOGIN_VERIFY_PATH, isApplicantPortalUserMetadata } from '@/lib/publicRoutes';
-import talentAppLogo from '@/assets/The-Talent-App-Logo.png';
+import { CompanyLogo } from '@/components/CompanyLogo';
 
 const emailSchema = z.string().email('Please enter a valid email address');
 const passwordSchema = z.string().min(6, 'Password must be at least 6 characters');
@@ -243,11 +243,7 @@ export default function Auth() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="flex flex-col items-center justify-center mb-8">
-          <img
-            src={talentAppLogo}
-            alt="Recluta Pronto"
-            className="h-14 w-auto mb-3"
-          />
+          <CompanyLogo className="mb-3" />
           <p className="text-sm text-muted-foreground">Talent Acquisition Platform</p>
         </div>
 

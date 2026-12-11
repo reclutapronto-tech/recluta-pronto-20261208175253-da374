@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import talentAppLogo from '@/assets/The-Talent-App-Logo.png';
 import { useBusinessBranding } from '@/hooks/useSystemConfig';
 import { cn } from '@/lib/utils';
 
@@ -9,37 +10,19 @@ interface CompanyLogoProps {
 
 export function CompanyLogo({ compact = false, className }: CompanyLogoProps) {
   const { branding } = useBusinessBranding();
-  const desktop = branding.logo_desktop_url;
-  const mobile = branding.logo_mobile_url ?? desktop;
-  const name = branding.company_name?.trim();
-
-  if (desktop || mobile) {
-    return (
-      <picture className={className}>
-        {mobile && mobile !== desktop && (
-          <source media="(max-width: 767px)" srcSet={mobile} />
-        )}
-        <img
-          src={desktop || mobile || undefined}
-          alt={name || 'Logotipo de la empresa'}
-          className={cn('w-auto object-contain', compact ? 'h-7 max-w-[140px]' : 'h-8 sm:h-9 md:h-10 max-w-[180px]')}
-        />
-      </picture>
-    );
-  }
-
-  if (name) {
-    return (
-      <span className={cn('font-semibold text-foreground truncate max-w-[160px]', compact ? 'text-sm' : 'text-base sm:text-lg', className)}>
-        {name}
-      </span>
-    );
-  }
+  const desktop = branding.logo_desktop_url || talentAppLogo;
+  const mobile = branding.logo_mobile_url || desktop;
+  const name = 'Recluta Pronto';
 
   return (
-    <span className={cn('font-medium text-muted-foreground', compact ? 'text-sm' : 'text-base', className)}>
-      Recluta Pronto
-    </span>
+    <picture className={className}>
+      {mobile !== desktop && <source media="(max-width: 767px)" srcSet={mobile} />}
+      <img
+        src={desktop}
+        alt={name}
+        className={cn('w-auto object-contain', compact ? 'h-7 max-w-[140px]' : 'h-8 sm:h-9 md:h-10 max-w-[180px]')}
+      />
+    </picture>
   );
 }
 

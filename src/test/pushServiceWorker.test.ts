@@ -117,10 +117,16 @@ describe('maskable icons', () => {
     expect(corner[3]).toBe(255);
     expect(px(size - 1, size - 1)).toEqual(corner);
     expect(px(size - 1, 0)).toEqual(corner);
-    // Outside the safe-zone circle (radius 40%) there is only background.
-    const edge = Math.round(size * 0.06);
-    expect(px(edge, Math.round(size / 2))).toEqual(corner);
-    expect(px(Math.round(size / 2), size - 1 - edge)).toEqual(corner);
+    // All pixels outside the central safe-zone circle (radius 40%) are background.
+    const center = (size - 1) / 2;
+    const safeRadius = size * 0.4;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (Math.hypot(x - center, y - center) > safeRadius) {
+          expect(px(x, y)).toEqual(corner);
+        }
+      }
+    }
     // The artwork (white on red) is present in the middle.
     let light = 0;
     for (let i = 0; i < icon.pixels.length; i += 4) if (icon.pixels[i + 1] > 200) light++;

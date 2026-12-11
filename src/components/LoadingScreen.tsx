@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-import talentAppLogo from '@/assets/The-Talent-App-Logo.png';
+import { CompanyLogo } from '@/components/CompanyLogo';
 
 const MESSAGES = [
   'Loading your talent pipeline…',
@@ -30,11 +30,7 @@ export function LoadingScreen() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-8 px-4">
-      <img
-        src={talentAppLogo}
-        alt="Recluta Pronto"
-        className="h-14 sm:h-16 w-auto select-none"
-      />
+      <CompanyLogo className="[&_img]:h-14 [&_img]:max-w-none sm:[&_img]:h-16 select-none" />
 
       <div className="flex items-center gap-2">
         {[0, 1, 2].map(i => (
