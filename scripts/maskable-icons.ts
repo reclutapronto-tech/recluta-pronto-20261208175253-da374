@@ -136,7 +136,7 @@ export function encodePng({ width, height, pixels }: Image): Buffer {
  * the source icon occupies; 0.78 keeps the corners of typical artwork inside
  * the safe-zone circle.
  */
-export function renderMaskableIcon(source: Buffer, size: number, scale = 0.78): Buffer {
+export function renderMaskableIcon(source: Buffer, size: number, scale = 0.9): Buffer {
   const img = decodePng(source);
   // Background: a pixel in the source's background, left of centre.
   const bi = (Math.round(img.height / 2) * img.width + Math.round(img.width * 0.04)) * 4;

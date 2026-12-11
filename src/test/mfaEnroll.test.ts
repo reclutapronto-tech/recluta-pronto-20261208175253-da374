@@ -59,7 +59,7 @@ describe('mfaEnroll helpers', () => {
     });
     expect(uri).toContain('otpauth://totp/');
     expect(uri).toContain('secret=ABCDEF');
-    expect(uri).toContain('issuer=The%20Talent%20App');
+    expect(uri).toContain('issuer=Recluta%20Pronto');
   });
 
   it('MfaEnrollPanel copy buttons are non-submit buttons with guarded handlers', () => {
